@@ -38,8 +38,7 @@ public sealed record MigratedQueries(
     public async Task ApplyAsync(CancellationToken ct = default)
     {
         Dictionary<ModelVersion, IGraphMigration> migrations = ByFrom();
-        ModelVersion current =
-            await new StoredModelVersion(Runner).ValueAsync(ct)
+        ModelVersion current = await new StoredModelVersion(Runner).ValueAsync(ct)
             ?? throw new InvalidOperationException(
                 "No model version marker is stored: mark the stored graphs with the "
                     + "model version they were written with first."
